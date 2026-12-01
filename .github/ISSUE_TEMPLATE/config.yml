@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全漏洞（私密渠道）
+    url: https://github.com/houzhihoujue666/projectTemplateAI/security/advisories/new
+    about: 请不要为安全问题提公开 Issue，走私密报告渠道。
+  - name: 先看文档
+    url: https://github.com/houzhihoujue666/projectTemplateAI/blob/main/docs/INDEX.md
+    about: 文档唯一入口；接手项目、查流程、查决策都从这里进。
+  - name: 讨论与提问
+    url: https://github.com/houzhihoujue666/projectTemplateAI/discussions
+    about: 使用问题、想法交流，欢迎在这里先聊。

@@ -1,0 +1,16 @@
+# 统一换行与文本判定，避免跨平台 diff 噪音
+* text=auto eol=lf
+
+*.md   text eol=lf
+*.json text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.cff  text eol=lf
+*.mjs  text eol=lf
+*.py   text eol=lf
+
+# Windows 脚本保留 CRLF
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# 若将来加入图片等二进制，按需追加 binary 规则

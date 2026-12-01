@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this template or its methodology, please cite it as below."
+title: "projectTemplateAI"
+abstract: "A tool-agnostic, language-agnostic project template that turns spec-driven development and AI harness rules into files inside the repository, with machine-checkable gates."
+type: software
+version: 1.0.0
+date-released: 2026-11-28
+license: MIT
+repository-code: "https://github.com/houzhihoujue666/projectTemplateAI"
+authors:
+  - name: "程序员人山"
+keywords:
+  - spec-driven-development
+  - sdd
+  - harness-engineering
+  - agent-skills
+  - agents-md
+  - project-template
+  - engineering-standards
+  - adr

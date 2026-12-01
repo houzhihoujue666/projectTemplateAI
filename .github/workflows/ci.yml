@@ -1,0 +1,52 @@
+name: harness
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # 两个执行器读同一份 harness.config.json，结论必须一致。
+  # 这样做的意义：证明规则不依赖某一种语言或工具，换执行器规矩不变。
+  harness-node:
+    name: 结构自检 · Node 执行器
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: check-harness.mjs
+        run: node scripts/check-harness.mjs
+
+  harness-python:
+    name: 结构自检 · Python 执行器
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: check-harness.py
+        run: python scripts/check-harness.py
+
+  # ---------------------------------------------------------------------------
+  # 接入你自己的项目后，取消下面这个 job 的注释，并填对运行环境与命令。
+  # 命令统一从 harness.config.json 的 commands 读，不要在 CI 里另写一套。
+  #
+  # project-gates:
+  #   name: 项目门禁
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - uses: actions/setup-node@v4
+  #       with:
+  #         node-version: '20'
+  #     - run: npm ci
+  #     - run: npm run typecheck
+  #     - run: npm test
+  #     - run: npm run lint
+  # ---------------------------------------------------------------------------

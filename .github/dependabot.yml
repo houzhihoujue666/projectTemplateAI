@@ -1,0 +1,18 @@
+version: 2
+updates:
+  # 模板自身只用到 GitHub Actions，保持 action 版本不过期。
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    labels: ["dependencies"]
+
+  # 接入你自己的项目后，按技术栈追加，例如：
+  # - package-ecosystem: "npm"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "weekly"
+  # - package-ecosystem: "pip"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "weekly"

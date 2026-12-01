@@ -1,0 +1,9 @@
+# 默认所有文件都由维护者负责。
+# 复制本模板去用时，把 @houzhihoujue666 换成你自己的账号或团队；若不需要，可删除本文件，
+# 并同步从 harness.config.json 的 G01 targets 里移除（本文件目前不在该清单里）。
+* @houzhihoujue666
+
+# 可选：把护栏文件单独指定给更严格的一组人
+# /docs/10-architecture/ @houzhihoujue666
+# /harness.config.json   @houzhihoujue666
+# /scripts/              @houzhihoujue666

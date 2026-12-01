@@ -1,0 +1,284 @@
+{
+  "version": "1.0.0",
+  "about": "规则单一真源。所有可自动检查的判据都在这里；Node 版与 Python 版脚本只是本文件的两种执行器。改规则只改这一处。G11~G19 是“规矩写了但机器查不出来”的补强：把流程留痕、红线引用、记账、单一真源、防漂移都变成可检查项。",
+  "project": {
+    "name": "projectTemplateAI",
+    "changeDir": "docs/changes",
+    "changePrefix": "CHG",
+    "reqPrefix": "REQ",
+    "decisionsDir": "docs/decisions",
+    "templatesDir": "docs/templates",
+    "contractDir": "{{CONTRACT_DIR}}",
+    "dataDir": "data/",
+    "indexFile": "docs/INDEX.md",
+    "changelogFile": "CHANGELOG.md",
+    "redlineFile": "docs/10-architecture/红线与约束.md",
+    "skillDir": ".agents/skills/project-feature"
+  },
+  "commands": {
+    "typecheck": {
+      "cmd": "{{TYPECHECK_CMD}}",
+      "enabled": false,
+      "note": "接入你的项目后填真实命令并改成 true；模板仓库自身不是代码项目，先关着。"
+    },
+    "test": {
+      "cmd": "{{TEST_CMD}}",
+      "enabled": false,
+      "note": "同上。"
+    },
+    "lint": {
+      "cmd": "{{LINT_CMD}}",
+      "enabled": false,
+      "note": "同上。从零开始的项目建议直接设成默认绿灯。"
+    },
+    "harness": {
+      "cmd": "node scripts/check-harness.mjs",
+      "enabled": true,
+      "note": "结构自检，永远开启。"
+    }
+  },
+  "placeholders": {
+    "pattern": "\\{\\{[A-Z_]+\\}\\}",
+    "allowIn": [
+      "harness.config.json",
+      "docs/30-operations/模板定制指南.md"
+    ],
+    "note": "除白名单外，任何文件里还留着占位符说明模板没接入完，CI 不放行。身份、署名与私密报告渠道在本模板仓库内已实名；harness.config.json 里的三条命令与契约目录是故意留白的，接入真实代码项目才填。"
+  },
+  "gates": [
+    {
+      "id": "G01",
+      "name": "开工前必读与协作文件齐全",
+      "check": "files-exist",
+      "severity": "error",
+      "targets": [
+        "README.md",
+        "LICENSE",
+        "CHANGELOG.md",
+        "CONTRIBUTING.md",
+        "CODE_OF_CONDUCT.md",
+        "SECURITY.md",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "harness.config.json",
+        "docs/INDEX.md",
+        "docs/00-guide/开发流程.md",
+        "docs/00-guide/文档规范.md",
+        "docs/00-guide/快速上手.md",
+        "docs/10-architecture/红线与约束.md",
+        "docs/20-reference/实现现状与已知差异.md",
+        "docs/20-reference/成本模型与裁剪纪律.md",
+        "docs/20-reference/门禁覆盖与查不出来的边界.md",
+        "docs/decisions/README.md",
+        ".agents/skills/project-feature/SKILL.md",
+        "scripts/check-harness.mjs",
+        "scripts/check-harness.py",
+        ".github/workflows/ci.yml",
+        ".github/PULL_REQUEST_TEMPLATE.md"
+      ]
+    },
+    {
+      "id": "G02",
+      "name": "阶段模板与目录齐全",
+      "check": "dirs-and-templates",
+      "severity": "error",
+      "dirs": [
+        "docs/changes",
+        "docs/postmortem",
+        "docs/archive",
+        "docs/decisions",
+        "docs/templates",
+        "examples",
+        "scripts",
+        ".github/ISSUE_TEMPLATE"
+      ],
+      "templates": [
+        "01-需求-template.md",
+        "02-设计-template.md",
+        "03-任务-template.md",
+        "04-验证-template.md",
+        "05-发布-template.md",
+        "变更包-README-template.md",
+        "adr-template.md",
+        "postmortem-template.md"
+      ]
+    },
+    {
+      "id": "G03",
+      "name": "没有未替换的占位符",
+      "check": "no-unresolved-placeholders",
+      "severity": "error"
+    },
+    {
+      "id": "G04",
+      "name": "变更包编号、首页头字段与状态合法",
+      "check": "change-packages",
+      "severity": "error",
+      "dir": "docs/changes",
+      "dirPattern": "^[0-9]{4}-[A-Za-z0-9-]+$",
+      "requiredFrontmatter": ["id", "title", "status", "owner", "created"],
+      "validStatuses": ["draft", "review", "approved", "implementing", "done", "archived", "superseded"],
+      "sequential": true
+    },
+    {
+      "id": "G05",
+      "name": "文档总表登记了每个变更包",
+      "check": "index-synced",
+      "severity": "error",
+      "file": "docs/INDEX.md",
+      "dir": "docs/changes"
+    },
+    {
+      "id": "G06",
+      "name": "CHANGELOG 保持 Unreleased 段",
+      "check": "changelog-unreleased",
+      "severity": "error",
+      "file": "CHANGELOG.md"
+    },
+    {
+      "id": "G07",
+      "name": "每条红线都写明自动检查或人工检查",
+      "check": "redline-coverage",
+      "severity": "error",
+      "file": "docs/10-architecture/红线与约束.md",
+      "requireColumn": "自动检查"
+    },
+    {
+      "id": "G08",
+      "name": "Agent Skill 符合开放标准",
+      "check": "skill-spec",
+      "severity": "error",
+      "dir": ".agents/skills/project-feature",
+      "triggerKeywords": ["新增功能", "修缺陷", "契约", "变更包", "红线"],
+      "minDescriptionLength": 40
+    },
+    {
+      "id": "G09",
+      "name": "三条门禁命令都已配置",
+      "check": "commands-configured",
+      "severity": "error",
+      "required": ["typecheck", "test", "lint", "harness"]
+    },
+    {
+      "id": "G10",
+      "name": "冻结层未被原地改写",
+      "check": "frozen-unchanged",
+      "severity": "error",
+      "enabled": false,
+      "paths": ["docs/decisions/", "docs/changes/", "docs/archive/"],
+      "note": "需要 git 与基准分支；接入你自己的仓库并配置 baseRef 后改成 true。"
+    },
+    {
+      "id": "G11",
+      "name": "变更包写明流程档位与判定依据",
+      "check": "change-flow-declared",
+      "severity": "error",
+      "dirs": ["docs/changes", "examples"],
+      "validFlows": ["full", "mini", "direct"],
+      "disallowFlowsInPackages": ["direct"],
+      "rationaleHeading": "流程档位",
+      "rationaleKey": "判定依据",
+      "minRationaleLength": 8,
+      "note": "机器只能查“有没有留痕”，判定对不对仍归人。直接改不建变更包，所以包里出现 flow: direct 视为违规。"
+    },
+    {
+      "id": "G12",
+      "name": "按流程档位核对阶段文档与关键小节",
+      "check": "change-stage-artifacts",
+      "severity": "error",
+      "dirs": ["docs/changes", "examples"],
+      "fullDocs": ["01-需求.md", "02-设计.md", "03-任务.md", "04-验证.md", "05-发布.md"],
+      "fullMarkers": {
+        "01-需求.md": ["Non-Goals"],
+        "02-设计.md": ["备选方案", "Alternatives"],
+        "04-验证.md": ["通过", "全绿"]
+      },
+      "miniSections": ["需求", "设计", "任务", "验证"]
+    },
+    {
+      "id": "G13",
+      "name": "红线里的自动检查都引用真实且启用的门禁",
+      "check": "redline-gate-refs",
+      "severity": "error",
+      "file": "docs/10-architecture/红线与约束.md",
+      "requireAutoRef": true,
+      "note": "挡住“文档写 auto、实际没实现 / 引用了被关掉的门禁”。同时核对门禁编号唯一且格式合法。"
+    },
+    {
+      "id": "G14",
+      "name": "每个变更包都在 CHANGELOG 记了一笔",
+      "check": "changelog-synced",
+      "severity": "error",
+      "file": "CHANGELOG.md",
+      "dirs": ["docs/changes"],
+      "note": "建了包却不记账，历史上就查不到这次改动。"
+    },
+    {
+      "id": "G15",
+      "name": "CLAUDE.md 只做一句转发",
+      "check": "claude-thin-forward",
+      "severity": "error",
+      "file": "CLAUDE.md",
+      "mustContain": ["AGENTS.md"],
+      "forbid": ["## ", "| ", "```"],
+      "maxLines": 12,
+      "note": "Claude Code 两者都有时只读 CLAUDE.md；这里一旦写规则，整套规范会被漏读。"
+    },
+    {
+      "id": "G16",
+      "name": "文档里不写死会漂移的门禁数与通过数",
+      "check": "no-stale-counts",
+      "severity": "error",
+      "targets": [
+        "CHANGELOG.md",
+        "README.md",
+        "docs/00-guide/开发流程.md",
+        "docs/00-guide/文档规范.md",
+        "docs/00-guide/快速上手.md",
+        "docs/20-reference/方法论出处.md",
+        "docs/20-reference/成本模型与裁剪纪律.md",
+        "docs/20-reference/门禁覆盖与查不出来的边界.md",
+        "docs/30-operations/模板定制指南.md",
+        "docs/30-operations/开源发布步骤.md",
+        "scripts/README.md",
+        "examples/0001-example-full/04-验证.md"
+      ],
+      "patterns": [
+        "\\d+\\s*条(?:可执行)?(?:门禁|判据)",
+        "\\d+\\s*PASS",
+        "G\\d+\\s*[~～]\\s*G\\d+\\s*全\\s*PASS",
+        "\\d+\\s*个(?:新增)?用例",
+        "\\d+\\s*份文档"
+      ]
+    },
+    {
+      "id": "G17",
+      "name": "运行期数据与私密文件已被 .gitignore 忽略",
+      "check": "gitignore-required",
+      "severity": "error",
+      "file": ".gitignore",
+      "dataDirKey": "dataDir",
+      "required": ["*.env", "*.db", "*.log"],
+      "note": "运行期目录从 project.dataDir 取，接入新项目改配置即可，不用改脚本。"
+    },
+    {
+      "id": "G18",
+      "name": "规则与 Skill 只有一份真源",
+      "check": "single-source",
+      "severity": "error",
+      "skillFile": ".agents/skills/project-feature/SKILL.md",
+      "configFile": "harness.config.json",
+      "forbiddenCopies": [".workbuddy/skills", ".codebuddy/skills", ".claude/skills"],
+      "note": "手工副本一定会漂移；工具私有目录里的副本视为违规。"
+    },
+    {
+      "id": "G19",
+      "name": "常青层文档都登记进文档地图",
+      "check": "index-doc-coverage",
+      "severity": "error",
+      "file": "docs/INDEX.md",
+      "dirs": ["docs/00-guide", "docs/10-architecture", "docs/20-reference", "docs/30-operations"],
+      "note": "文档地图号称唯一入口，新增文档忘了登记就名不副实。"
+    }
+  ]
+}

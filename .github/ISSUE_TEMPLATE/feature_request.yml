@@ -1,0 +1,56 @@
+name: 需求 / 改进建议
+description: 想加功能、改流程、加一条红线或加一个检查项时使用
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这里只收集“想做什么”。正式的需求请走变更包，用 EARS 句式写成可判定句，
+        并写清 Non-Goals；本表单不作为需求依据。
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 想解决什么问题
+      description: 现状痛点或机会，写客观事实，不写方案
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 大致想法
+      description: 有几种可能方案？各自代价是什么？
+    validations:
+      required: true
+
+  - type: dropdown
+    id: escalation
+    attributes:
+      label: 是否命中完整流程的升级条件
+      description: 参考 .agents/skills/project-feature/references/escalation-checklist.md
+      options:
+        - 是（改数据结构 / 不可逆 / 多方案 / 碰红线 / 跨端契约）
+        - 否（半天以内、方案无争议）
+        - 不确定
+    validations:
+      required: true
+
+  - type: textarea
+    id: non-goals
+    attributes:
+      label: 明确不做什么
+      description: 本可以做但这次放弃的东西
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已看过 docs/decisions/README.md，没有重复讨论已定案的事
+          required: true
+        - label: 我已看过红线，清楚这条建议会不会碰到硬约束
+          required: true

@@ -1,0 +1,65 @@
+name: 缺陷报告
+description: 发现行为与规范、文档或代码不一致时使用
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。请尽量写清“可复现”与“可判定”的事实，别只写“不好用”。
+        若这是安全问题，请**不要**提公开 Issue，改走 SECURITY.md 的私密渠道。
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 实际发生了什么
+      description: 现状、报错信息、涉及的文件或命令
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望发生什么
+      description: 按哪份文档 / 哪条红线 / 哪条验收标准，本该是什么行为
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      description: 1. … 2. … 3. …
+    validations:
+      required: true
+
+  - type: input
+    id: change-id
+    attributes:
+      label: 关联变更包编号
+      description: 例如 CHG-0007；没有就填“无”
+      placeholder: CHG-0000
+    validations:
+      required: false
+
+  - type: dropdown
+    id: layer
+    attributes:
+      label: 问题出在哪一层
+      options:
+        - 常青层文档
+        - 决策层 / ADR
+        - 变更层 / 变更包
+        - 红线或门禁规则
+        - 校验脚本 / CI
+        - 其它
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充
+      description: 环境、版本、截图、日志（请先脱敏）
+    validations:
+      required: false
