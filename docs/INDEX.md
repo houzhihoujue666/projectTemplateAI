@@ -39,7 +39,7 @@
 | 编号 | 决策 | 状态 |
 | --- | --- | --- |
 | ADR-0001 | 采用三层文档治理与 SDD 流程 | accepted |
-| ADR-0002 | 门禁覆盖补强与成本口径 | proposed（待人确认） |
+| ADR-0002 | 门禁覆盖补强与成本口径 | accepted |
 
 新 ADR 从 `0001` 起顺序编号，模板在 `docs/templates/adr-template.md`。
 
@@ -54,7 +54,7 @@
 | 编号 | 标题 | 状态 | 档位 | 日期 | 备注 |
 | --- | --- | --- | --- | --- | --- |
 | 0001 | 示例：迷你流程怎么走 | done | 迷你 | 2026-11-28 | `docs/changes/0001-example-mini/`，仅作示范 |
-| 0002 | 补强门禁覆盖，并写清这套模板到底省不省钱 | review | 完整 | 2026-12-01 | `docs/changes/0002-harness-coverage-and-cost-model/`，待维护者（人）批准 |
+| 0002 | 补强门禁覆盖，并写清这套模板到底省不省钱 | done | 完整 | 2026-12-01 | `docs/changes/0002-harness-coverage-and-cost-model/`，维护者已批准并发布 |
 
 填好的完整流程范本见 `examples/0001-example-full/`。新包编号取上表最大值 +1，命名 `NNNN-短横线英文标题`。
 
