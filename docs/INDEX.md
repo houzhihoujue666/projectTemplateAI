@@ -14,6 +14,7 @@
 | 想改规矩的人 | `docs/00-guide/文档规范.md` → `harness.config.json` → `docs/decisions/` |
 | 想验收的人 | 对应变更包的 `01-需求.md` 与 `04-验证.md` |
 | 想知道这套模板省不省钱 / 大小怎么定 | `docs/20-reference/成本模型与裁剪纪律.md` → `docs/20-reference/门禁覆盖与查不出来的边界.md` |
+| 刚拿到模板，想知道哪些文件能删、哪些不能删 | `docs/30-operations/接入后文件去留清单.md` |
 
 ## 二、常青层（随代码更新）
 
@@ -30,6 +31,7 @@
 | `docs/20-reference/成本模型与裁剪纪律.md` | 固定开销、回本点、别用场景、两层裁剪、按需加载、不承诺省 token |
 | `docs/20-reference/门禁覆盖与查不出来的边界.md` | 规矩 → 门禁 / 人审逐条对照，明说三类查不出来的 |
 | `docs/30-operations/模板定制指南.md` | 占位符对照、债务棘轮、改文件名与路径 |
+| `docs/30-operations/接入后文件去留清单.md` | 三类文件处置：绝对不能删 / 要改写 / 可删但需解锁，附实测结论与同步清单 |
 | `docs/30-operations/开源发布步骤.md` | 上传 GitHub 的分步清单与对外动作边界 |
 
 ## 三、决策层（批准后冻结）
@@ -55,6 +57,7 @@
 | --- | --- | --- | --- | --- | --- |
 | 0001 | 示例：迷你流程怎么走 | done | 迷你 | 2026-11-28 | `docs/changes/0001-example-mini/`，仅作示范 |
 | 0002 | 补强门禁覆盖，并写清这套模板到底省不省钱 | done | 完整 | 2026-12-01 | `docs/changes/0002-harness-coverage-and-cost-model/`，维护者已批准并发布 |
+| 0003 | 补一页说明，讲清接入后哪些文件能删、哪些不能删 | done | 迷你 | 2026-12-04 | `docs/changes/0003-file-disposition-guide/`，本地完成，待人授权推送 |
 
 填好的完整流程范本见 `examples/0001-example-full/`。新包编号取上表最大值 +1，命名 `NNNN-短横线英文标题`。
 
