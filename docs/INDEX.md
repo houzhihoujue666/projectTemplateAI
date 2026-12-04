@@ -15,6 +15,7 @@
 | 想验收的人 | 对应变更包的 `01-需求.md` 与 `04-验证.md` |
 | 想知道这套模板省不省钱 / 大小怎么定 | `docs/20-reference/成本模型与裁剪纪律.md` → `docs/20-reference/门禁覆盖与查不出来的边界.md` |
 | 刚拿到模板，想知道哪些文件能删、哪些不能删 | `docs/30-operations/接入后文件去留清单.md` |
+| 想知道首发版本为什么重发、版本口径怎么定的 | `docs/decisions/0003-重发首发版本的取舍.md` → `docs/changes/0004-reissue-v100/` |
 
 ## 二、常青层（随代码更新）
 
@@ -42,6 +43,7 @@
 | --- | --- | --- |
 | ADR-0001 | 采用三层文档治理与 SDD 流程 | accepted |
 | ADR-0002 | 门禁覆盖补强与成本口径 | accepted |
+| ADR-0003 | 首发版本重发的取舍 | accepted |
 
 新 ADR 从 `0001` 起顺序编号，模板在 `docs/templates/adr-template.md`。
 
@@ -57,7 +59,8 @@
 | --- | --- | --- | --- | --- | --- |
 | 0001 | 示例：迷你流程怎么走 | done | 迷你 | 2026-11-28 | `docs/changes/0001-example-mini/`，仅作示范 |
 | 0002 | 补强门禁覆盖，并写清这套模板到底省不省钱 | done | 完整 | 2026-12-01 | `docs/changes/0002-harness-coverage-and-cost-model/`，维护者已批准并发布 |
-| 0003 | 补一页说明，讲清接入后哪些文件能删、哪些不能删 | done | 迷你 | 2026-12-04 | `docs/changes/0003-file-disposition-guide/`，本地完成，待人授权推送 |
+| 0003 | 补一页说明，讲清接入后哪些文件能删、哪些不能删 | done | 迷你 | 2026-12-04 | `docs/changes/0003-file-disposition-guide/`，已推送，并随 `v1.0.0` 重发并入首发版本（见 `CHG-0004`） |
+| 0004 | 重发 v1.0.0，把首发后补充的内容并入首发版本 | done | 完整 | 2026-12-04 | `docs/changes/0004-reissue-v100/`，维护者授权后发布，ADR-0003 已接受 |
 
 填好的完整流程范本见 `examples/0001-example-full/`。新包编号取上表最大值 +1，命名 `NNNN-短横线英文标题`。
 

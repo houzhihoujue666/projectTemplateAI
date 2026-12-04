@@ -5,6 +5,7 @@
 ## 命名与编号
 
 - 目录格式：`NNNN-短横线英文标题`，例如 `0007-add-export-confirm`
+- 目录名只允许数字、英文字母与连字符，**不要带点号或下划线**；`G04` 会按 `harness.config.json` 里的格式核对
 - 编号取 `docs/INDEX.md` 变更总表里的最大值 +1，**不复用、不插队**
 - 首页 `id` 为 `CHG-NNNN`，需求 ID 为 `REQ-NNNN-MM`
 - 前缀可在 `harness.config.json` 的 `project.*Prefix` 改，改完同步所有文档
